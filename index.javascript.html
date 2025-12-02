@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Exercícios de If, Else e Switch</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #111;
+      color: #fff;
+      text-align: center;
+      padding: 30px;
+    }
+
+    h1 {
+      color: #00ffcc;
+    }
+
+    button {
+      display: block;
+      margin: 10px auto;
+      padding: 10px 20px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      background: #00ffcc;
+      color: #000;
+      width: 320px;
+    }
+
+    button:hover {
+      background: #00ccaa;
+    }
+
+    p {
+      margin-top: 30px;
+      font-size: 14px;
+      opacity: 0.7;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Exercícios JavaScript</h1>
+
+  <button onclick="ex1()">1 - Positivo, Negativo ou Zero</button>
+  <button onclick="ex2()">2 - Maioridade</button>
+  <button onclick="ex3()">3 - Par ou Ímpar</button>
+  <button onclick="ex4()">4 - Comparar Dois Números</button>
+  <button onclick="ex5()">5 - Classificação de Nota</button>
+  <button onclick="ex6()">6 - Calculadora de IMC</button>
+  <button onclick="ex7()">7 - Calculadora com Switch</button>
+  <button onclick="ex8()">8 - Dia da Semana</button>
+  <button onclick="ex9()">9 - Verificar Múltiplos</button>
+  <button onclick="ex10()">10 - Sistema de Login</button>
+
+  <p>Abra o console (F12) para ver os resultados.</p>
+
+  <script>
+    function ex1() {
+      let numero = Number(prompt("Digite um número:"));
+
+      if (numero > 0) {
+        console.log("Número positivo");
+      } else if (numero < 0) {
+        console.log("Número negativo");
+      } else {
+        console.log("Número igual a zero");
+      }
+    }
+
+    function ex2() {
+      let idade = Number(prompt("Digite sua idade:"));
+
+      if (idade >= 18) {
+        console.log("Você é maior de idade");
+      } else {
+        console.log("Você é menor de idade");
+      }
+    }
+
+    function ex3() {
+      let numero = Number(prompt("Digite um número:"));
+
+      if (numero % 2 === 0) {
+        console.log("Número par");
+      } else {
+        console.log("Número ímpar");
+      }
+    }
+
+    function ex4() {
+      let n1 = Number(prompt("Digite o primeiro número:"));
+      let n2 = Number(prompt("Digite o segundo número:"));
+
+      if (n1 > n2) {
+        console.log("O primeiro número é maior");
+      } else if (n2 > n1) {
+        console.log("O segundo número é maior");
+      } else {
+        console.log("Os números são iguais");
+      }
+    }
+
+    function ex5() {
+      let nota = Number(prompt("Digite uma nota de 0 a 10:"));
+
+      if (nota >= 0 && nota <= 4) {
+        console.log("Nota baixa");
+      } else if (nota <= 7) {
+        console.log("Nota média");
+      } else if (nota <= 10) {
+        console.log("Nota alta");
+      } else {
+        console.log("Nota inválida");
+      }
+    }
+
+    function ex6() {
+      let peso = Number(prompt("Digite seu peso:"));
+      let altura = Number(prompt("Digite sua altura:"));
+
+      let imc = peso / (altura * altura);
+      console.log("IMC:", imc.toFixed(2));
+
+      if (imc < 18.5) {
+        console.log("Abaixo do peso");
+      } else if (imc < 25) {
+        console.log("Peso normal");
+      } else {
+        console.log("Acima do peso");
+      }
+    }
+
+    function ex7() {
+      let num1 = Number(prompt("Digite o primeiro número:"));
+      let num2 = Number(prompt("Digite o segundo número:"));
+      let operacao = prompt("Digite a operação (+, -, *, /):");
+
+      switch (operacao) {
+        case "+":
+          console.log("Resultado:", num1 + num2);
+          break;
+        case "-":
+          console.log("Resultado:", num1 - num2);
+          break;
+        case "*":
+          console.log("Resultado:", num1 * num2);
+          break;
+        case "/":
+          console.log("Resultado:", num1 / num2);
+          break;
+        default:
+          console.log("Operação inválida");
+      }
+    }
+
+    function ex8() {
+      let dia = Number(prompt("Digite um número de 1 a 7:"));
+
+      switch (dia) {
+        case 1: console.log("Domingo"); break;
+        case 2: console.log("Segunda-feira"); break;
+        case 3: console.log("Terça-feira"); break;
+        case 4: console.log("Quarta-feira"); break;
+        case 5: console.log("Quinta-feira"); break;
+        case 6: console.log("Sexta-feira"); break;
+        case 7: console.log("Sábado"); break;
+        default: console.log("Número inválido");
+      }
+    }
+
+    function ex9() {
+      let n1 = Number(prompt("Digite o primeiro número:"));
+      let n2 = Number(prompt("Digite o segundo número:"));
+
+      if (n1 % n2 === 0) {
+        console.log("O primeiro é múltiplo do segundo");
+      } else {
+        console.log("O primeiro NÃO é múltiplo do segundo");
+      }
+    }
+
+    function ex10() {
+      let usuario = prompt("Digite o usuário:");
+      let senha = prompt("Digite a senha:");
+
+      if (usuario === "admin" && senha === "1234") {
+        console.log("Login bem-sucedido!");
+      } else {
+        console.log("Usuário ou senha incorretos");
+      }
+    }
+  </script>
+
+</body>
+</html>
